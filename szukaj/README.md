@@ -7,8 +7,8 @@ Appka = `../index.html` (repo osobne od RAZEM, własny adres).
 - **Silnik** = FSM 1:1 z silnikiem 1T z RAZEM: STEP (SERIA ×x albo UKŁAD) → TRIGGER → zakład na TRIGGER+offset,
   progresja trwała K8 (8, 8, 16, 32, 64, 128, 256, 512), kurs 3,0. Zgodność sprawdzona (`check.py`: 8 modeli 1T
   z wzorcem z appki, `xcheck.py`: silnik JS ze strony = engine.py).
-- **Kryteria** (domyślne, zmieniane na stronie): do 200 cykli max 5 BUST, do 300 max 9, do 400 max 11,
-  ponad 400 max 11 (te pokazywane zawsze najwyżej, ★), min. 100 cykli.
+- **Kryteria** (domyślne, zmieniane na stronie): do 200 cykli max 1 BUST, do 300 max 3, do 400 max 5,
+  ponad 400 max 7 (te pokazywane zawsze najwyżej, ★), min. 100 cykli.
   Sprawdzane po każdym kodzie na całym ciągu (baza + dopisane).
 - **GRA** pokazuje modele spełniające kryteria, które są na kroku 5 / 6 / 7 (64 / 128 / 256 zł):
   GRA na następnym wierszu, zakład ustawiony, STEP otwarty (z kodami, które dadzą TRIGGER).
@@ -32,3 +32,6 @@ Kolejne uruchomienia z innym ziarnem i `--dolacz` dokładają modele do istniej�
 `python3 search.py t50 x1x 6000000 21 --dolacz`.
 
 **Odświeżanie co 100 nowych kodów (stałe numery P):** `dopisane.txt` = kody z telefonu po bazie (`all50/analiza/narzedzia/pule.py --przygotuj`), potem `python3 search.py t60 x1x 6000000 7 --stale` i `build_szukaj.py t60`. `--stale`: stara pula zostaje na początku w tej samej kolejności, nowe modele na końcu — P… w MOJE i w analizie się nie zmieniają. `build_szukaj.py` dopuszcza pulę liczoną do końca `dopisane.txt`; baza `seed_*.txt` zostaje = MASTER_SEED RAZEM (kody z telefonu są zapisane względem niej). Potem `przytnij.py` (all50): modele poza domyślnymi kryteriami wypadają, numery zostają (lista `nr` w puli; search.py ją przenosi i zapisuje `przed`), modele z MOJE — tylko po pytaniu. W puli jest `zmiana` (dodano / usunięto względem puli sprzed odświeżenia): appka raz na urządzeniu pokazuje pasek „📦 Nowa pula modeli … dodano …, usunięto …” (stuknięcie zamyka), a w ustawieniach „ostatnia zmiana puli”.
+
+
+**Pełne przeszukanie (od 12.2026, limity 1/3/5/7):** `python3 pelne.py . t50 x1x` (T60: `. t60 x1x`, `. t60 xx1`) liczy WSZYSTKIE kombinacje STEP/TRIGGER/x/offset (T50 5,6 mln, T60 36 mln) na seed + `dopisane.txt`, bierze wszystkie spełniające kryteria z `search.py` (RULES) i dopisuje nowe na koniec puli (stałe numery P, zapisuje `przed`). Potem `przytnij.py --zapisz` (stare poza kryteriami wypadają, modele z MOJE zostają) i `build_szukaj.py`.
