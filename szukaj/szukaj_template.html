@@ -447,6 +447,7 @@ rebuildCodes();
 
 // ---- ustawienia ----
 let tgt = lsGet(LSK.tgt, CFG.targets[0]); if (!CFG.targets.includes(tgt)) tgt = CFG.targets[0];
+if (lsGet(LSK.rules + '_1357', '') !== '1') { lsSet(LSK.rules, ''); lsSet(LSK.rules + '_1357', '1'); }   // 12.2026: nowa pula z limitami 1/3/5/7 — raz wracamy do domyślnych kryteriów (własne ustawienia od nowa)
 let R = (() => { try { const r = JSON.parse(lsGet(LSK.rules, '')); if (r && r.rules) {
   if (!r.rules.some(x => x[0] === null)) r.rules.push(CFG.defRules.find(x => x[0] === null) || [null, 11]);   // progi z v1.0: dopisz „ponad 400”
   return r; } } catch (e) {} return { rules: CFG.defRules, minCyc: CFG.minCyc }; })();
